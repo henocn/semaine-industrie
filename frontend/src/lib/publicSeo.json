@@ -1,100 +1,12 @@
 [
   {
     "path": "/",
-    "fullTitle": "Semaine de l’industrie 2026 au Togo · 16-22 novembre, Lomé",
-    "description": "Du 16 au 22 novembre 2026 au Togo : rendez-vous au Palais des Congrès de Lomé, usines ouvertes aux écoles et au public, forum des métiers et exposition « Fabriqué au Togo »."
-  },
-  {
-    "path": "/programme",
-    "title": "Programme du 16 au 22 novembre à Lomé",
-    "description": "Programme officiel de la Semaine de l’industrie 2026 au Togo : trois rendez-vous au Palais des Congrès de Lomé du 16 au 18 novembre, usines ouvertes jusqu’au 20."
-  },
-  {
-    "path": "/inscription-particulier",
-    "title": "Inscriptions clôturées",
-    "description": "Les inscriptions des particuliers aux visites d’usines sont closes. Déjà inscrit ? Retrouvez votre dossier dans Mon espace.",
-    "noIndex": true
-  },
-  {
-    "path": "/visites",
-    "title": "Confirmer son départ pour les visites d’usines",
-    "description": "Particuliers inscrits et validés : choisissez votre demi-journée et votre lieu de rencontre pour les visites d’usines des 19 et 20 novembre 2026.",
-    "noIndex": true
-  },
-  {
-    "path": "/journees-au-palais",
-    "title": "Inscriptions clôturées",
-    "description": "Les inscriptions aux rendez-vous du Palais des Congrès sont closes. Déjà inscrit ? Retrouvez votre dossier dans Mon espace.",
-    "noIndex": true
-  },
-  {
-    "path": "/mon-espace",
-    "title": "Mon espace",
-    "description": "Entrez votre code de suivi pour retrouver votre dossier, le bilan de vos passages et vos documents de la Semaine de l’industrie 2026.",
-    "noIndex": true
-  },
-  {
-    "path": "/points-de-depart",
-    "title": "Points de départ des visites",
-    "description": "Points de départ des visites d’usines de la Semaine de l’industrie 2026 : les écoles pour les élèves, le Lycée d’Agoé et le Palais des Congrès de Lomé pour les particuliers, les 19 et 20 novembre."
-  },
-  {
-    "path": "/carte",
-    "title": "Carte des usines ouvertes au Togo",
-    "description": "Carte des usines ouvertes au Togo pendant la Semaine de l’industrie 2026 : sites industriels, visites d’établissements et accès."
-  },
-  {
-    "path": "/industrie",
-    "title": "Industries qui ouvrent leurs portes",
-    "description": "Les industries togolaises labellisées « Usine ouverte » qui ouvrent leurs portes pendant la Semaine de l’industrie 2026."
-  },
-  {
-    "path": "/vue-par-vous",
-    "title": "L’industrie, vue par vous !",
-    "description": "Donnez votre avis sur les visites d’usines et testez vos connaissances sur l’industrie togolaise, Semaine de l’industrie 2026."
-  },
-  {
-    "path": "/concours-video",
-    "title": "Concours vidéo des élèves et étudiants",
-    "description": "Élèves et étudiants : réalisez la meilleure vidéo de la Semaine de l’industrie 2026 au Togo, publiez-la avec #SemaineIndustrieTogo2026 et tentez de remporter 200 000 FCFA."
-  },
-  {
-    "path": "/faq",
-    "title": "Questions fréquentes",
-    "description": "Dates, lieux, label, inscriptions, visites d’usines et concours vidéo : les questions fréquentes de la Semaine de l’industrie 2026 au Togo."
-  },
-  {
-    "path": "/regles-de-participation",
-    "title": "Règles de participation",
-    "description": "Semaine de l’industrie 2026 au Togo : les inscriptions sont closes. Les personnes déjà inscrites retrouvent leur dossier et leur QR dans Mon espace avec leur code de suivi."
+    "fullTitle": "Semaine de l’industrie 2026 au Togo · Retour sur l’édition",
+    "description": "Retour en photos et en chiffres sur la Semaine de l’industrie 2026, du 16 au 20 novembre à Lomé : ouverture au Palais des Congrès, labels « Usine ouverte », forum des métiers, femmes de l’industrie et visites d’usines."
   },
   {
     "path": "/confidentialite",
     "title": "Confidentialité",
     "description": "Politique de confidentialité et cookies du site semaineindustrie.tg, Semaine de l’industrie 2026 au Togo."
-  },
-  {
-    "path": "/label",
-    "title": "Inscriptions clôturées",
-    "description": "Les demandes de label pour les industries sont closes. Déjà inscrit ? Retrouvez votre dossier dans Mon espace.",
-    "noIndex": true
-  },
-  {
-    "path": "/accreditation-medias",
-    "title": "Inscriptions clôturées",
-    "description": "Les demandes d’accréditation médias sont closes. Déjà inscrit ? Retrouvez votre dossier dans Mon espace.",
-    "noIndex": true
-  },
-  {
-    "path": "/inscription-groupe",
-    "title": "Inscriptions clôturées",
-    "description": "Les inscriptions des écoles et universités aux visites d’usines sont closes. Déjà inscrit ? Retrouvez votre dossier dans Mon espace.",
-    "noIndex": true
-  },
-  {
-    "path": "/affaires",
-    "title": "Inscriptions clôturées",
-    "description": "Les inscriptions aux rencontres d’affaires sont closes. Déjà inscrit ? Retrouvez votre dossier dans Mon espace.",
-    "noIndex": true
   }
 ]
