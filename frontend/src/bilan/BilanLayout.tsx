@@ -49,8 +49,11 @@ function Footer() {
           */}
           <Link to="/confidentialite" className="hover:text-white">Confidentialité</Link>
           <span>© 2026 Semaine de l’industrie · Togo</span>
-          <span>Powered by DEKA Éditions</span>
         </div>
+      </div>
+      {/* Signature, discrète, sur sa propre ligne en bas. */}
+      <div className="border-t border-white/10">
+        <p className={`${WRAP} py-4 text-center text-xs text-white/40`}>Powered by DEKA Éditions</p>
       </div>
     </footer>
   )
