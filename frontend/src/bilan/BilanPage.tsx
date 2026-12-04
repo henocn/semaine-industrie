@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react'
 import { Seo } from '../components/Seo'
 import { publicSeo } from '../lib/seo'
-import { ARTICLE, GALLERY, GALLERY_INTRO, GALLERY_URL, HERO, KEY_FIGURES, ORGANIZER, photo, type BilanImage } from './content'
+import { ARTICLE, GALLERY, GALLERY_CTA, GALLERY_INTRO, GALLERY_TITLE, GALLERY_URL, HERO, KEY_FIGURES, ORGANIZER, photo, type ArticleBlock, type BilanImage } from './content'
 
 const WRAP = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
 
@@ -62,6 +62,61 @@ export function Figures() {
   )
 }
 
+/* Un bloc du récit : intertitre, paragraphe, citation, photo(s), conclusion. */
+function Block({ block }: { block: ArticleBlock }) {
+  switch (block.type) {
+    case 'section':
+      return (
+        <div className="pt-10">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-energy">{block.label}</p>
+          <h3 className="mt-2 font-display text-2xl font-bold leading-tight text-forest md:text-[2rem]">{block.title}</h3>
+          <div className="mt-4 h-0.5 w-10 bg-sun" />
+        </div>
+      )
+    case 'closing':
+      return (
+        <div className="mt-6 border-t border-line pt-12">
+          <h3 className="font-display text-2xl font-bold leading-tight text-forest md:text-[2rem]">{block.title}</h3>
+          <div className="mt-4 h-0.5 w-10 bg-sun" />
+        </div>
+      )
+    case 'quote':
+      return (
+        <blockquote className="my-10 border-l-4 border-sun bg-sage/50 px-6 py-7 md:px-9 md:py-9">
+          <p className="font-display text-xl font-semibold italic leading-relaxed text-forest md:text-[1.65rem] md:leading-[1.5]">« {block.text} »</p>
+          <footer className="mt-5 text-[15px] leading-snug">
+            <span className="block font-bold text-ink">{block.author}</span>
+            <span className="mt-0.5 block text-muted">{block.role}</span>
+          </footer>
+        </blockquote>
+      )
+    case 'image':
+      return (
+        <figure className="-mx-5 my-8 sm:mx-0">
+          <Picture image={block.image} className="block max-h-[32rem] w-full object-cover" />
+          {block.image.caption && <figcaption className="mt-2 px-5 text-center text-sm text-muted sm:px-0">{block.image.caption}</figcaption>}
+        </figure>
+      )
+    case 'images':
+      return (
+        <figure className="-mx-5 my-8 sm:mx-0">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {block.images.map((image) => (
+              <div key={image.name}>
+                <Picture image={image} className="block aspect-[4/3] w-full object-cover" />
+              </div>
+            ))}
+          </div>
+          <figcaption className="mt-2 px-5 text-center text-sm text-muted sm:px-0">{block.caption}</figcaption>
+        </figure>
+      )
+    case 'tagline':
+      return <p className="pt-4 text-center font-display text-2xl font-extrabold text-forest md:text-3xl">{block.text}</p>
+    default:
+      return <p className="text-base leading-[1.8] text-ink/85 md:text-lg">{block.text}</p>
+  }
+}
+
 /* Récit de la semaine, jour par jour, avec photos. */
 function Article() {
   return (
@@ -71,33 +126,10 @@ function Article() {
         <p className="mx-auto mt-2 max-w-3xl text-center font-display text-2xl font-bold leading-snug text-ink md:text-3xl">{ARTICLE.theme}</p>
         <div className="mx-auto mb-10 mt-5 h-0.5 w-12 bg-sun" />
         <p className="text-lg font-semibold leading-relaxed text-ink md:text-xl">{ARTICLE.lead}</p>
-
-        <div className="mt-8 space-y-6">
-          {ARTICLE.blocks.map((block, i) => {
-            if (block.type === 'day') {
-              return (
-                <div key={i} className="pt-6">
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-energy">{block.label}</p>
-                  <h3 className="mt-1 font-display text-2xl font-bold text-forest md:text-[1.75rem]">{block.title}</h3>
-                </div>
-              )
-            }
-            if (block.type === 'image') {
-              return (
-                <figure key={i} className="-mx-5 my-8 sm:mx-0">
-                  <Picture image={block.image} className="block max-h-[32rem] w-full object-cover" />
-                  {block.image.caption && (
-                    <figcaption className="mt-2 px-5 text-center text-sm text-muted sm:px-0">{block.image.caption}</figcaption>
-                  )}
-                </figure>
-              )
-            }
-            return (
-              <p key={i} className="text-base leading-[1.8] text-ink/85 md:text-lg">
-                {block.text}
-              </p>
-            )
-          })}
+        <div className="mt-6 space-y-6">
+          {ARTICLE.blocks.map((block, i) => (
+            <Block key={i} block={block} />
+          ))}
         </div>
       </article>
     </section>
@@ -116,7 +148,7 @@ function Gallery() {
       <div className={WRAP}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">Quelques images</h2>
+            <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">{GALLERY_TITLE}</h2>
             <div className="mt-3 h-0.5 w-12 bg-sun" />
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink/75">{GALLERY_INTRO}</p>
           </div>
@@ -126,7 +158,7 @@ function Gallery() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-forest px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-ink"
           >
-            Voir toute la galerie
+            {GALLERY_CTA}
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
@@ -194,6 +226,7 @@ function Organizer() {
         <h2 className="font-display text-xl font-bold text-ink md:text-2xl">{ORGANIZER.title}</h2>
         <div className="mx-auto mt-3 h-0.5 w-12 bg-sun" />
         <img src={ORGANIZER.logo.src} alt={ORGANIZER.logo.alt} width={270} height={230} loading="lazy" className="mx-auto mt-8 h-32 w-auto object-contain md:h-40" />
+        <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ink/75">{ORGANIZER.name}</p>
       </div>
     </section>
   )
