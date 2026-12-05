@@ -51,7 +51,8 @@ export function isBackofficeHost() {
   return window.location.hostname === 'backoffice.semaineindustrie.tg'
 }
 export const DEFAULT_DESCRIPTION = PUBLIC_SEO['/'].description
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og.jpg`
+/* Après l'événement : photo de visite d'usine (ancienne affiche : og.jpg). */
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-bilan.jpg`
 
 /* Met à jour ou crée une balise meta / link dans le head. */
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -104,7 +105,7 @@ export function applySeo({
   setMeta('property', 'og:image', image)
   setMeta('property', 'og:image:width', '1200')
   setMeta('property', 'og:image:height', '675')
-  setMeta('property', 'og:image:alt', "Affiche officielle, Semaine de l'industrie 2026")
+  setMeta('property', 'og:image:alt', 'Élèves en visite d’usine pendant la Semaine de l’industrie 2026')
 
   setMeta('name', 'twitter:card', 'summary_large_image')
   setMeta('name', 'twitter:title', fullTitle)

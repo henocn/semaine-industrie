@@ -76,7 +76,7 @@ const EVENT: JsonLd = {
   eventStatus: 'https://schema.org/EventScheduled',
   inLanguage: 'fr',
   url: `${SITE_URL}/`,
-  image: [`${SITE_URL}/og.jpg`],
+  image: [`${SITE_URL}/og-bilan.jpg`],
   location: PALAIS,
   organizer: { '@id': ORGANIZER_ID },
   audience: { '@type': 'Audience', audienceType: 'Élèves, étudiants, écoles, chercheurs d’emploi, industriels et grand public' },
