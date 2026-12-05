@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet } from 'react-router-dom'
 import { CookieConsent } from '../components/CookieConsent'
-import { BrandLogo, BrandLogoWhite } from '../components/layout/Mark'
-import { GALLERY_URL } from './content'
+import { BrandLogo } from '../components/layout/Mark'
+import { CONTACTS, EVENT_INFO, ORGANIZER } from './content'
 
-const WRAP = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
+const WRAP = 'mx-auto w-full max-w-6xl px-4 md:px-8 lg:px-12'
 
-/* En-tête du site après l'événement : logo, récit, photos. */
+/* En-tête blanc, logo centré (comme le site PPP). */
 function Header() {
   const [scrolled, setScrolled] = useState(false)
 
@@ -18,42 +18,60 @@ function Header() {
   }, [])
 
   return (
-    <header className={`sticky top-0 z-40 border-b bg-white/95 backdrop-blur transition-shadow ${scrolled ? 'border-line shadow-sm' : 'border-transparent'}`}>
-      <div className={`${WRAP} flex h-16 items-center justify-between gap-4 md:h-20`}>
-        <Link to="/" aria-label="Accueil">
-          <BrandLogo className="h-9 w-auto md:h-11" />
+    <header className="sticky top-0 z-40 border-b border-forest/10 bg-white" style={{ boxShadow: scrolled ? '0 1px 8px rgba(0,0,0,0.06)' : 'none' }}>
+      <div className="mx-auto flex min-h-[5.5rem] max-w-5xl items-center justify-center px-4 py-3 md:min-h-[6.5rem]">
+        <Link to="/" aria-label="Retour en haut">
+          <BrandLogo className="h-14 w-auto md:h-[4.5rem]" />
         </Link>
-        <nav className="flex items-center gap-1 text-[15px] font-semibold text-ink sm:gap-2">
-          {/* Liens « Le récit » et « Photos » retirés.
-          <a href="/#recit" className="hidden px-3 py-2 hover:text-forest sm:inline">Le récit</a>
-          <a href="/#galerie" className="hidden px-3 py-2 hover:text-forest sm:inline">Photos</a>
-          */}
-          <a href={GALLERY_URL} target="_blank" rel="noopener noreferrer" className="bg-forest px-4 py-2.5 text-white hover:bg-ink">
-            Galerie
-          </a>
-        </nav>
       </div>
     </header>
   )
 }
 
-/* Pied de page sobre. */
+/* Pied de page : ministère, contacts, événement (comme le site PPP). */
 function Footer() {
   return (
-    <footer className="bg-forest text-white">
-      <div className={`${WRAP} flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between`}>
-        <BrandLogoWhite className="h-10 w-auto" />
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
-          {/* Lien de la galerie retiré du pied de page.
-          <a href={GALLERY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">galerie.semaineindustrie.tg</a>
-          */}
-          <Link to="/confidentialite" className="hover:text-white">Confidentialité</Link>
-          <span>© 2026 Semaine de l’industrie · Togo</span>
+    <footer className="bg-[#013a2f] text-white">
+      <div className={`${WRAP} py-12 md:py-14`}>
+        <div className="grid gap-10 md:grid-cols-3 md:gap-12">
+          <div>
+            <img src="/brand/mdpise-blanc.png" alt={ORGANIZER.logo.alt} width={1080} height={1133} loading="lazy" className="mb-4 h-24 w-auto object-contain md:h-28" />
+            <p className="max-w-xs text-sm leading-relaxed text-white/85 md:text-base">{ORGANIZER.name.replace(/\.$/, '')}</p>
+          </div>
+          <div>
+            <p className="mb-4 text-xs uppercase tracking-wider text-white/55">Contact</p>
+            <ul className="space-y-3">
+              {CONTACTS.map(({ label, value, href }) => (
+                <li key={label}>
+                  <p className="mb-0.5 text-xs text-white/50">{label}</p>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="text-sm text-white underline underline-offset-2 hover:text-white/80">
+                    {value}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="mb-4 text-xs uppercase tracking-wider text-white/55">Événement</p>
+            <dl className="space-y-3">
+              {EVENT_INFO.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="mb-0.5 text-xs text-white/50">{label}</dt>
+                  <dd className="text-sm text-white">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
-      {/* Signature, discrète, sur sa propre ligne en bas. */}
       <div className="border-t border-white/10">
-        <p className={`${WRAP} py-4 text-center text-xs text-white/40`}>Powered by DEKA Éditions</p>
+        <div className={`${WRAP} py-4 text-center`}>
+          <p className="text-xs text-white/55 sm:text-sm">
+            © 2026 — Semaine de l’industrie. Tous droits réservés. ·{' '}
+            <Link to="/confidentialite" className="underline underline-offset-2 hover:text-white/80">Confidentialité</Link>
+          </p>
+          <p className="mt-2 text-xs text-white/35">Powered by DEKA Éditions</p>
+        </div>
       </div>
     </footer>
   )

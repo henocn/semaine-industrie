@@ -28,7 +28,7 @@ export const KEY_FIGURES: { value: string; label: string }[] = [
 export type ArticleBlock =
   | { type: 'section'; label: string; title: string }
   | { type: 'p'; text: string }
-  | { type: 'quote'; text: string; author: string; role: string }
+  | { type: 'quote'; text: string; author: string; role: string; photo: BilanImage }
   | { type: 'image'; image: BilanImage }
   | { type: 'images'; caption: string; images: BilanImage[] }
   | { type: 'closing'; title: string }
@@ -52,8 +52,9 @@ export const ARTICLE = {
       text: 'L’industrie n’est pas un espace réservé à quelques privilégiés. Elle est aussi un espace de créativité, de travail et d’opportunités. Notre responsabilité est de vous en ouvrir les portes.',
       author: 'Dr Arthur Lilas TRIMUA',
       role: 'Ministre délégué chargé de la Promotion des investissements, de l’Industrie et de la Souveraineté économique',
+      /* Photo de l'allocution d'ouverture, en portrait à côté de la citation. */
+      photo: { name: 'ministre', alt: 'Allocution d’ouverture du ministre délégué, le Dr Arthur Lilas TRIMUA', position: '45% 20%' },
     },
-    { type: 'image', image: { name: 'ministre', alt: 'Le ministre délégué, le Dr Arthur Lilas TRIMUA, à la tribune du Palais des Congrès', caption: 'Allocution d’ouverture du ministre délégué, le Dr Arthur Lilas TRIMUA.', position: 'center 30%' } },
     { type: 'p', text: 'La cérémonie a également été marquée par la remise des labels « Usine ouverte » et « École partenaire ». Ces distinctions viennent reconnaître l’engagement des entreprises industrielles qui ont accepté d’ouvrir leurs portes au public et celui des établissements scolaires qui se sont associés à cette initiative pour rapprocher leurs élèves du monde industriel.' },
     { type: 'image', image: { name: 'labels', alt: 'Remise d’un label « École partenaire » sur la scène du Palais des Congrès', caption: 'Remise des labels « Usine ouverte » et « École partenaire ».' } },
     { type: 'p', text: 'Dans le prolongement de la cérémonie d’ouverture, un panel consacré au thème de cette première édition a croisé les regards et les expériences de différents acteurs sur les perspectives de développement de l’industrie togolaise.' },
@@ -138,6 +139,18 @@ export const GALLERY: BilanImage[] = [
   { name: 'g09', alt: 'Une participante prend la parole dans la salle', caption: 'Échanges avec la salle' },
   { name: 'g11', alt: 'Photo de groupe des visiteurs devant un site industriel', caption: 'Visites d’usines' },
   { name: 'expo-2', alt: 'Un exposant présente ses produits à la délégation officielle', caption: 'Exposition « Fabriqué au Togo »' },
+]
+
+/* Contacts du ministère (mêmes que le site de la conférence PPP). */
+export const CONTACTS = [
+  { label: 'Adresse', value: 'BP : 3250 Lomé - TOGO', href: 'https://www.investissement.gouv.tg' },
+  { label: 'Email', value: 'secretariat@investissement.gouv.tg', href: 'mailto:secretariat@investissement.gouv.tg' },
+  { label: 'Site web', value: 'www.investissement.gouv.tg', href: 'https://www.investissement.gouv.tg' },
+]
+
+export const EVENT_INFO = [
+  { label: 'Dates', value: 'Du 16 au 22 novembre 2026' },
+  { label: 'Lieux', value: 'Palais des Congrès de Lomé et sites industriels partenaires' },
 ]
 
 export const ORGANIZER = {
