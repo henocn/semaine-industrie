@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet } from 'react-router-dom'
-import { CookieConsent } from '../components/CookieConsent'
+// Ancienne bannière cookies (grand bandeau vert) remplacée par une information sobre.
+// import { CookieConsent } from '../components/CookieConsent'
+import { CookieNotice } from './CookieNotice'
 import { BrandLogo } from '../components/layout/Mark'
 import { CONTACTS, EVENT_INFO, ORGANIZER } from './content'
 
@@ -86,7 +88,8 @@ export function BilanLayout() {
         <Outlet />
       </div>
       <Footer />
-      <CookieConsent />
+      {/* <CookieConsent /> */}
+      <CookieNotice />
     </div>
   )
 }
